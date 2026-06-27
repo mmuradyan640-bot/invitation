@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Աբրահամ և Անժելա - Հարսանեկան Հրավիրատոմս</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --beige: #F5EBE6;
+            --white: #FFFFFF;
+            --light-pink: #F7E3E3;
+            --dark-text: #4A3E3D;
+            --accent-pink: #E2B2B2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--beige);
+            color: var(--dark-text);
+            text-align: center;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+        }
+
+        /* Նախնական Ծրարի (Splash) Բաժին */
+        #splash-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--beige);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            padding: 20px;
+        }
+
+        .envelope-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            max-width: 400px;
+            width: 100%;
+            border: 1px solid var(--light-pink);
+        }
+
+        .envelope-card h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--dark-text);
+        }
+
+        .open-btn {
+            background-color: var(--accent-pink);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(226, 178, 178, 0.4);
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .open-btn:hover {
+            background-color: #d49f9f;
+            transform: scale(1.05);
+        }
+
+        /* Գլխավոր բովանդակություն (թաքցված է սկզբում) */
+        #main-content {
+            opacity: 0;
+            transition: opacity 1s ease;
+            display: none;
+        }
+
+        /* Գլխավոր Բաժին (Hero) */
+        .hero {
+            background-color: var(--white);
+            padding: 60px 20px;
+            border-bottom: 5px solid var(--light-pink);
+        }
+
+        .main-photo {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            filter: none !important;
+        }
+
+        .names {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-text);
+        }
+
+        .date-top {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        /* Հետհաշվարկի Ժամացույց */
+        .countdown-container {
+            background-color: var(--light-pink);
+            padding: 30px 10px;
+            margin: 30px auto;
+            max-width: 600px;
+            border-radius: 15px;
+        }
+
+        .countdown-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .time-box {
+            background: var(--white);
+            padding: 12px 10px;
+            border-radius: 8px;
+            min-width: 75px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .time-box span {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .time-box label {
+            font-size: 0.75rem;
+            color: #887A79;
+        }
+
+        /* Միջոցառումների Օրագիր */
+        .details-section {
+            padding: 50px 20px;
+            background-color: var(--white);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: var(--accent-pink);
+            margin: 10px auto 0;
+        }
+
+        .card {
+            background: var(--beige);
+            padding: 30px 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border-radius: 12px;
+            border: 1px solid var(--light-pink);
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .time {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--accent-pink);
+            margin-bottom: 10px;
+        }
+
+        .address {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .map-btn {
+            display: inline-block;
+            background-color: var(--white);
+            color: var(--dark-text);
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            border: 1px solid var(--accent-pink);
+            transition: all 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background-color: var(--accent-pink);
+            color: white;
+        }
+
+        /* Լուսանկարների Պատկերասրահ */
+        .gallery-section {
+            padding: 50px 20px;
+            background-color: var(--beige);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .gallery-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            filter: none !important;
+        }
+
+        /* RSVP Բաժին */
+        .rsvp-section {
+            background-color: var(--light-pink);
+            padding: 50px 20px;
+        }
+
+        .rsvp-form {
+            background: var(--white);
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: left;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--beige);
+            border-radius: 6px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            background-color: var(--beige);
+            color: var(--dark-text);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-pink);
+        }
+
+        .submit-btn {
+            width: 100%;
+            background-color: var(--dark-text);
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--accent-pink);
+        }
+
+        footer {
+            padding: 40px;
+            background-color: var(--white);
+            font-size: 0.9rem;
+            color: #887A79;
+        }
+
+        /* Մուզիկայի կառավարման կոճակ */
+        .audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--white);
+            border: 1px solid var(--accent-pink);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 999;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="wedding-music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="audio-control" id="audioToggle" style="display: none;" onclick="toggleMusic()">🎵</div>
+
+    <div id="splash-overlay">
+        <div class="envelope-card">
+            <h2>Աբրահամ & Անժելա</h2>
+            <p style="margin-bottom: 25px; font-size: 0.95rem;">Հրավիրում ենք ձեզ մեր հարսանեկան հանդեսին</p>
+            <button class="open-btn" onclick="openInvitation()">Բացել հրավիրատոմսը</button>
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <section class="hero">
+            <img src="https://i.ibb.co/S7QwX5Qv/image.jpg" alt="Աբրահամ և Անժելա" class="main-photo">
+            <h1 class="names">Աբրահամ & Անժելա</h1>
+            <p class="date-top">Հուլիսի 15, 2026</p>
+            <p>Սիրով հրավիրում ենք ձեզ կիսելու մեր կյանքի ամենակարևոր և հիշարժան օրը:</p>
+        </section>
+
+        <section class="countdown-container">
+            <h2 class="countdown-title">Մինչև հարսանիքը մնաց՝</h2>
+            <div class="timer">
+                <div class="time-box"><span id="days">00</span><label>Օր</label></div>
+                <div class="time-box"><span id="hours">00</span><label>Ժամ</label></div>
+                <div class="time-box"><span id="minutes">00</span><label>Րոպե</label></div>
+                <div class="time-box"><span id="seconds">00</span><label>Վայրկյան</label></div>
+            </div>
+        </section>
+
+        <section class="details-section">
+            <h2 class="section-title">Օրվա Ծրագիրը</h2>
+
+            <div class="card">
+                <h3>Եկեղեցու Արարողություն</h3>
+                <div class="time">Ժամը՝ 15:20</div>
+                <p class="address">Էջմիածին, Մեսրոպ Մաշտոցի 85, Սուրբ Հռիփսիմե եկեղեցի</p>
+                <a href="https://maps.google.com/?q=St+Hripsime+Church+Echmiadzin" target="_blank" class="map-btn">Ինչպես հասնել</a>
+            </div>
+
+            <div class="card">
+                <h3>Հարսանեկան Խնջույք</h3>
+                <div class="time">Ժամը՝ 17:30 - 18:00</div>
+                <p class="address">«Նոր Կոնտինենտալ» ռեստորանային համալիր, Հյուսիս-Հարավ ավտոմայրուղի</p>
+                <a href="https://maps.google.com/?q=New+Continental+Restaurant+Armenia" target="_blank" class="map-btn">Ինչպես հասնել</a>
+            </div>
+        </section>
+
+        <section class="gallery-section">
+            <h2 class="section-title">Մեր Լուսանկարները</h2>
+            <div class="gallery-grid">
+                <img src="https://i.ibb.co/dsZstFmb/image.jpg" class="gallery-img" alt="Ֆոտո 1">
+                <img src="https://i.ibb.co/BJWJxRz/image.jpg" class="gallery-img" alt="Ֆոտո 2">
+                <img src="https://i.ibb.co/vxwzkK8G/image.jpg" class="gallery-img" alt="Ֆոտո 3">
+                <img src="https://i.ibb.co/Fq68LJ02/image.jpg" class="gallery-img" alt="Ֆոտո 4">
+            </div>
+        </section>
+
+        <section class="rsvp-section">
+            <h2 class="section-title">Հաստատեք Ձեր Մասնակցությունը</h2>
+            <form class="rsvp-form" id="weddingForm">
+                <div class="form-group">
+                    <label for="guestName">Ձեր Անունը, Ազգանունը</label>
+                    <input type="text" id="guestName" required placeholder="Մուտքագրեք ձեր անունը">
+                </div>
+                <div class="form-group">
+                    <label for="attendance">Կարողանալո՞ւ եք գալ</label>
+                    <select id="attendance" required>
+                        <option value="Այո, սիրով կգամ">Այո, սիրով կգամ</option>
+                        <option value="Ցավոք, չեմ կարողանա">Ցավոք, չեմ կարողանա</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="count">Հյուրերի քանակը</label>
+                    <select id="count">
+                        <option value="1 հոգով">1 հոգի</option>
+                        <option value="2 հոգով">2 հոգի</option>
+                        <option value="3 հոգով և ավելի">3 հոգի և ավելի</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Ուղարկել պատասխանը</button>
+            </form>
+        </section>
+
+        <footer>
+            <p>Սիրով սպասում ենք ձեզ։</p>
+        </footer>
+    </div>
+
+    <script>
+        // Բացել հրավիրատոմսը, միացնել երաժշտությունը
+        function openInvitation() {
+            document.getElementById('splash-overlay').style.opacity = '0';
+            document.getElementById('splash-overlay').style.visibility = 'hidden';
+            
+            const mainContent = document.getElementById('main-content');
+            mainContent.style.display = 'block';
+            setTimeout(() => { mainContent.style.opacity = '1'; }, 50);
+
+            // Միացնել աուդիոն
+            const music = document.getElementById('wedding-music');
+            music.play().catch(error => console.log("Աուդիոյի ավտոմատ նվագարկումն արգելափակվել է բրաուզերի կողմից:"));
+            document.getElementById('audioToggle').style.display = 'flex';
+        }
+
+        // Մուզիկայի միացում/անջատում
+        function toggleMusic() {
+            const music = document.getElementById('wedding-music');
+            const btn = document.getElementById('audioToggle');
+            if (music.paused) {
+                music.play();
+                btn.innerText = "🎵";
+            } else {
+                music.pause();
+                btn.innerText = "🔇";
+            }
+        }
+
+        // Հետհաշվարկ
+        const targetDate = new Date("July 15, 2026 15:20:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days < 10 ? "0" + days : days;
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+        }, 1000);
+
+        // RSVP - SMS-ի ուղարկում ձեր համարին
+        document.getElementById("weddingForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            const name = document.getElementById("guestName").value;
+            const attendance = document.getElementById("attendance").value;
+            const count = document.getElementById("count").value;
+            
+            const phoneNumber = "093726442";
+            const message = `Հարսանիքի պատասխան:\nԱնուն: ${name}\nԿարգավիճակ: ${attendance}\nՔանակ: ${count}`;
+            
+            // Կառուցում ենք SMS հղումը, որն աշխատում է և' iOS-ում, և' Android-ում
+            const smsUrl = `sms:${phoneNumber}?body=${encodeURIComponent(message)}`;
+            
+            window.location.href = smsUrl;
+        });
+    </script>
+</body>
+</html>
